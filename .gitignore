@@ -1,5 +1,46 @@
-.vscode
+# Environment and secrets
 .env
-.terraform
-__pycache__
-ticker_ingestor/lykke
+*.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+
+# Freqtrade data (large files, should not be in repo)
+user_data/data/
+user_data/logs/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/plot/
+user_data/*.sqlite
+user_data/*.dryrun.sqlite
+
+# Backups
+backups/
+
+# Jupyter
+.ipynb_checkpoints/
+user_data/notebooks/*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,4 +1,8 @@
-grpcio==1.57.0
-protobuf==4.25.8
-pymongo==4.6.3
-pymongo-auth-aws==1.1.0
+# Freqtrade Swing Trading Bot Dependencies
+# Note: Freqtrade is primarily run via Docker, but these are useful for local development
+
+# Freqtrade (includes ccxt, pandas, numpy, etc.)
+freqtrade>=2024.1
+
+# Technical analysis library (pure Python, no TA-Lib C dependency)
+pandas-ta>=0.3.14b

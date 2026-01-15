@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: freqtrade
+    restart: unless-stopped
+    volumes:
+      - ./user_data:/freqtrade/user_data
+      - ./config.json:/freqtrade/config.json:ro
+    environment:
+      - BINANCE_API_KEY=${BINANCE_API_KEY}
+      - BINANCE_API_SECRET=${BINANCE_API_SECRET}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - API_JWT_SECRET=${API_JWT_SECRET}
+      - API_WS_TOKEN=${API_WS_TOKEN}
+      - API_PASSWORD=${API_PASSWORD}
+    command: trade --config /freqtrade/config.json --strategy SwingStrategy
+    ports:
+      - "127.0.0.1:8080:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Paper trading instance (separate container)
+  freqtrade-paper:
+    image: freqtradeorg/freqtrade:stable
+    container_name: freqtrade-paper
+    restart: unless-stopped
+    profiles:
+      - paper
+    volumes:
+      - ./user_data:/freqtrade/user_data
+      - ./config-paper.json:/freqtrade/config.json:ro
+    command: trade --config /freqtrade/config.json --strategy SwingStrategy
+    ports:
+      - "127.0.0.1:8081:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # FreqUI web interface
+  frequi:
+    image: freqtradeorg/frequi:stable
+    container_name: frequi
+    restart: unless-stopped
+    profiles:
+      - ui
+    ports:
+      - "127.0.0.1:8082:80"
+    environment:
+      - API_URL=http://freqtrade:8080
+    depends_on:
+      - freqtrade
